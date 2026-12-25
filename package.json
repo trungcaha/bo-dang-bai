@@ -1,0 +1,56 @@
+{
+  "name": "bo-dang-bai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bo dang bai: the Postiz social provider layer (16 providers) behind a small local HTTP API, run by MUSE Studio with node.exe. AGPL-3.0.",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/trungcaha/bo-dang-bai"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node --test --test-concurrency=4 \"test/*.test.mjs\"",
+    "package": "node scripts/package.mjs",
+    "sync-postiz": "node scripts/sync-postiz.mjs"
+  },
+  "dependencies": {
+    "@googleapis/oauth2": "^10.0.1",
+    "@googleapis/youtube": "^40.1.0",
+    "@googleapis/youtubeanalytics": "^11.0.1",
+    "axios": "^1.20.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.1",
+    "class-validator-jsonschema": "^5.1.0",
+    "dayjs": "1.11.19",
+    "evp_bytestokey": "^1.0.3",
+    "form-data": "^4.0.0",
+    "google-auth-library": "^9.11.0",
+    "image-to-pdf": "^3.0.2",
+    "jsonwebtoken": "^9.0.2",
+    "lodash": "^4.18.1",
+    "mime": "^3.0.0",
+    "mime-types": "^2.1.35",
+    "node-telegram-bot-api": "^0.66.0",
+    "parse5": "^6.0.1",
+    "reflect-metadata": "^0.2.2",
+    "sharp": "^0.35.5",
+    "slugify": "^1.6.6",
+    "striptags": "^3.2.0",
+    "twitter-api-v2": "^1.29.0",
+    "undici": "^6.21.0",
+    "yup": "^1.4.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp"
+    ]
+  }
+}

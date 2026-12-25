@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "experimentalDecorators": true,
+    "strict": false,
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@gitroom/nestjs-libraries/temporal/temporal.heartbeat": ["stubs/temporal.heartbeat.ts"],
+      "@gitroom/nestjs-libraries/chat/rules.description.decorator": ["stubs/decorators.ts"],
+      "@gitroom/nestjs-libraries/integrations/tool.decorator": ["stubs/decorators.ts"],
+      "@gitroom/nestjs-libraries/integrations/dashboard.function.decorator": ["stubs/decorators.ts"],
+      "@gitroom/helpers/decorators/plug.decorator": ["stubs/decorators.ts"],
+      "@gitroom/helpers/decorators/post.plug": ["stubs/decorators.ts"],
+      "@gitroom/nestjs-libraries/*": ["postiz/libraries/nestjs-libraries/src/*"],
+      "@gitroom/helpers/*": ["postiz/libraries/helpers/src/*"],
+      "@prisma/client": ["stubs/prisma-client.ts"],
+      "@temporalio/activity": ["stubs/temporalio-activity.ts"]
+    }
+  },
+  "include": ["src", "stubs", "postiz"]
+}

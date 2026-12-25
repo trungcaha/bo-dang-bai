@@ -1,0 +1,4 @@
+# Postiz files must stay byte-identical to the pinned commit (LF).
+* text=auto eol=lf
+*.exe binary
+

@@ -1,0 +1,46 @@
+Bo dang bai
+===========
+
+The posting engine MUSE Studio runs on the customer's computer: the Postiz
+social provider layer (16 platforms) behind a small local HTTP API.
+
+License: GNU Affero General Public License v3.0 only (AGPL-3.0-only).
+The full license text is in the LICENSE file next to this NOTICE.
+MUSE Studio is a separate program that talks to the Bo dang bai only over
+HTTP (see CONTRACT.md).
+
+Source code: https://github.com/trungcaha/bo-dang-bai (tag v<version> for the
+version in package.json). MUSE Studio installs this package, unmodified, in
+vendor/bo_dang_bai_runtime next to MUSE_Studio.exe, with SOURCE.txt naming the
+exact version and source link.
+
+Postiz code
+-----------
+postiz/ contains files copied WITHOUT MODIFICATION from Postiz
+(https://github.com/gitroomhq/postiz-app), commit 132859f
+("Merge pull request #2433 from gitroomhq/feat/temporal-token-decrypt",
+13 Nov 2026), Copyright (c) the Postiz authors, licensed AGPL-3.0.
+The exact file list is FILES in scripts/sync-postiz.mjs; re-check with
+  node scripts/sync-postiz.mjs <postiz clone> --check
+
+Code written for the Bo dang bai (also AGPL-3.0-only, combined with the
+Postiz code above): src/, stubs/, test/, scripts/, build.mjs.
+
+Substitutions (no Postiz file is edited; tsconfig paths and build aliases
+point the imports to stubs/):
+  @prisma/client          -> stubs/prisma-client.ts (type Integration only)
+  @temporalio/activity    -> stubs/temporalio-activity.ts (ApplicationFailure, Context)
+  temporal.heartbeat      -> stubs/temporal.heartbeat.ts (no-op)
+  Rules / Tool / DashboardFunction / Plug / PostPlug decorators -> stubs/decorators.ts (no-op)
+  googleapis              -> stubs/googleapis-slim.ts (@googleapis/youtube, oauth2, youtubeanalytics)
+  bcrypt                  -> stubs/bcrypt.ts (password hashing is not used)
+
+Build and test (Windows, Node 22, pnpm 10)
+------------------------------------------
+  pnpm install
+  pnpm test                     build + contract and security tests (fake platforms, no network)
+  pnpm run package -- --with-node   folder for MUSE: build/bo-dang-bai (node.exe dist/server.js); add --zip for bo-dang-bai.zip
+
+Third-party npm packages bundled into dist/server.js keep their own licenses
+(MIT, Apache-2.0, BSD, ISC). sharp (Apache-2.0) and libvips (LGPL-3.0) ship
+unmodified in node_modules/.
